@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio in ITEC 55 - All</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const load = async (url, id) => {
+        try {
+          const res = await fetch(url);
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const main = doc.querySelector('main');
+          if (main) document.getElementById(id).innerHTML = main.innerHTML;
+        } catch (e) { console.error(e); }
+      };
+      await Promise.all([
+        load('seatwork.html', 'seatwork-content'),
+        load('quizzes.html', 'quizzes-content'),
+        load('lab.html', 'lab-content'),
+        load('exam.html', 'exam-content')
+      ]);
+    });
+  </script>
+<body>
+ 
+  <header>
+    <h1>PORTFOLIO IN ITEC 55</h1>
+    <nav>
+      <a href="index.html">All</a>
+      <a href="seatwork.html">Seatwork</a>
+      <a href="quizzes.html">Quizzes</a>
+      <a href="lab.html">Lab Activity</a>
+      <a href="exam.html">Exam</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <h2>All Works</h2>
+      <p>works for ITEC 55.</p>
+      <h3>Seatwork</h3>
+      <div id="seatwork-content"></div>
+      <h3>Quizzes</h3>
+      <div id="quizzes-content"></div>
+      <h3>Lab Activities</h3>
+      <div id="lab-content"></div>
+      <h3>Exam</h3>
+      <div id="exam-content"></div>
+    </section>
+  </main>
+  <footer>
+   Contact me at my gmail: @justinlouie.maragat@cvsu.edu.ph
+  </footer>
+  
+</body>
+
+</html>
